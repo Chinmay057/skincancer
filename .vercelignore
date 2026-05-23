@@ -1,0 +1,25 @@
+# Exclude large files and development files from Vercel deployment
+backend/
+*.bat
+run_website.bat
+test_*
+dummy_*
+opening/
+*.pyc
+__pycache__/
+.git/
+.gitignore
+*.md
+!vercel.json
+model_summary.txt
+gradcam_test_output.jpg
+*.jpg
+*.png
+!frontend/**/*.png
+!frontend/**/*.jpg
+# Keep coin images
+!frontend/coins/*.png
+# Exclude large model files - these will be hosted externally
+*.keras
+*.pkl
+*.h5

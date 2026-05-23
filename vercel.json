@@ -1,0 +1,38 @@
+{
+  "version": 2,
+  "builds": [
+    {
+      "src": "api/**/*.py",
+      "use": "@vercel/python"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/api/(.*)",
+      "dest": "/api/$1"
+    },
+    {
+      "src": "/(.*\\.(html|css|js|png|jpg|jpeg|ico))",
+      "dest": "/frontend/$1"
+    },
+    {
+      "src": "/coins/(.*)",
+      "dest": "/frontend/coins/$1"
+    },
+    {
+      "src": "/",
+      "dest": "/frontend/index.html"
+    }
+  ],
+  "functions": {
+    "api/predict.py": {
+      "memory": 3008,
+      "maxDuration": 60
+    }
+  },
+  "env": {
+    "HAM10000_MODEL_URL": "@ham10000_model_url",
+    "FITZPATRICK_MODEL_URL": "@fitzpatrick_model_url",
+    "TABULAR_MODEL_URL": "@tabular_model_url"
+  }
+}

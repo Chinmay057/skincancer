@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkinScan - AI Skin Cancer Risk Assessment</title>
+    <link rel="stylesheet" href="style.css?v=2.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo-container">
+                <img src="logo.png" alt="SkinScan Logo" class="logo-img">
+            </div>
+
+            <div class="title-wrapper">
+                <div class="app-title">SkinScan</div>
+                <div class="app-subtitle">A Tool to Help Predict Early Skin Cancer</div>
+            </div>
+
+            <!-- Language Toggle -->
+            <div class="language-toggle">
+                <span id="lang-hi-label">Hindi</span>
+                <label class="lang-switch">
+                    <input type="checkbox" id="language-checkbox">
+                    <span class="slider"></span>
+                </label>
+                <span id="lang-en-label" style="font-weight: bold; color: var(--primary-color);">English</span>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <!-- PAGE 1: PATIENT INFORMATION -->
+            <div class="page active" id="page-1">
+                <div class="page-header">
+                    <h2 data-translate="page1_title">Enter Patient Information</h2>
+                </div>
+
+                <form id="patientForm" class="form-card">
+                    <div class="form-group">
+                        <label for="age" data-translate="age_label">Enter your age</label>
+                        <input type="number" id="age" name="age" required min="0" max="120" placeholder="Age">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="gender" data-translate="gender_label">Select your gender</label>
+                        <select id="gender" name="gender" required>
+                            <option value="" disabled selected data-translate="select_option">Select</option>
+                            <option value="0" data-translate="male">Male</option>
+                            <option value="1" data-translate="female">Female</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="weight" data-translate="weight_label">Enter your weight (kg)</label>
+                        <input type="number" id="weight" name="weight" required min="0" step="0.1"
+                            placeholder="Weight in kg">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="height" data-translate="height_label">Enter your height (cm)</label>
+                        <input type="number" id="height" name="height" required min="0" step="0.1"
+                            placeholder="Height in cm">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="physical_activity" data-translate="activity_label">Physical Activity (hours per
+                            week)</label>
+                        <input type="number" id="physical_activity" name="physical_activity" required min="0"
+                            step="0.1">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="genetic_risk" data-translate="family_history_label">Family history of skin
+                            cancer</label>
+                        <select id="genetic_risk" name="genetic_risk" required>
+                            <option value="0" data-translate="no">No</option>
+                            <option value="1" data-translate="yes">Yes</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="alcohol_intake" data-translate="alcohol_label">Do you drink alcohol?</label>
+                        <select id="alcohol_intake" name="alcohol_intake" required>
+                            <option value="0" data-translate="no">No</option>
+                            <option value="1" data-translate="yes">Yes</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="smoking" data-translate="smoking_label">Do you smoke?</label>
+                        <select id="smoking" name="smoking" required>
+                            <option value="0" data-translate="no">No</option>
+                            <option value="1" data-translate="yes">Yes</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="cancer_history" data-translate="cancer_history_label">Previous cancer
+                            history</label>
+                        <select id="cancer_history" name="cancer_history" required>
+                            <option value="0" data-translate="no">No</option>
+                            <option value="1" data-translate="yes">Yes</option>
+                        </select>
+                    </div>
+
+                    <div style="text-align: center; margin-top: 2rem;">
+                        <button type="submit" class="btn btn-primary" data-translate="submit_btn">SUBMIT</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- PAGE 2: IMAGE ANALYSIS -->
+            <div class="page" id="page-2">
+                <div class="page-header">
+                    <h2 data-translate="page2_title">IMAGE ANALYSIS</h2>
+                </div>
+
+                <!-- Tabs -->
+                <div class="tabs-container">
+                    <div class="tab active" id="tab-upload">Upload Image</div>
+                    <div class="tab" id="tab-take">Take Image</div>
+                </div>
+
+                <!-- Upload Content -->
+                <div id="content-upload" class="tab-content active">
+                    <div class="image-section">
+                        <!-- Instructions -->
+                        <div class="instructions-panel">
+                            <h3 data-translate="instructions_title">Image Upload Instructions</h3>
+                            <ul>
+                                <li data-translate="inst_1">1 ) Upload a clear, well-lit photo of the skin lesion</li>
+                                <li data-translate="inst_2">2 ) Ensure the lesion is centered and in focus</li>
+                                <li data-translate="inst_3">3 ) Include a small area of surrounding skin</li>
+                                <li data-translate="inst_4">4 ) Avoid filters, blur, or heavy shadows</li>
+                                <li data-translate="inst_5">5 ) Do not apply makeup, cream, or ointment before the photo
+                                </li>
+                                <li data-translate="inst_6">6 ) Remove hair, jewelry, or clothing covering the area</li>
+                                <li data-translate="inst_7">7 ) Use the original image (no edits or screenshots)</li>
+                            </ul>
+                        </div>
+
+                        <!-- Image Areas -->
+                        <div class="images-container">
+                            <div class="image-box">
+                                <h4 data-translate="lesion_image_title">Lesion Image</h4>
+                                <div class="upload-area" id="upload-lesion-area">
+                                    <div class="placeholder-content">
+                                        <i class="fa-solid fa-cloud"></i>
+                                        <p>Drag and drop or click to upload</p>
+                                    </div>
+                                    <img id="lesion-preview-img" src="" class="hidden">
+                                </div>
+                                <input type="file" id="lesion_image" name="lesion_image" accept="image/*"
+                                    style="display: none;">
+                            </div>
+
+                            <div class="image-box">
+                                <h4 data-translate="skin_image_title">Skin Type Image (Fitzpatrick)</h4>
+                                <div class="upload-area" id="upload-skin-area">
+                                    <div class="placeholder-content">
+                                        <i class="fa-solid fa-cloud"></i>
+                                        <p>Drag and drop or click to upload</p>
+                                    </div>
+                                    <img id="skin-preview-img" src="" class="hidden">
+                                </div>
+                                <input type="file" id="skin_image" name="skin_image" accept="image/*"
+                                    style="display: none;">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Take Photo Content -->
+                <div id="content-take" class="tab-content">
+                    <div class="image-section">
+                        <!-- Instructions -->
+                        <div class="instructions-panel">
+                            <h3 data-translate="coin_ref_title">How to Take the Photo (With Coin for Size Reference)
+                            </h3>
+                            <ul>
+                                <li data-translate="coin_1">1 ) Place the selected coin flat on the skin next to the
+                                    lesion.</li>
+                                <li data-translate="coin_2">2 ) Ensure both the coin and the lesion are fully visible.
+                                </li>
+                                <li data-translate="coin_3">3 ) Fill the circle with the coin so it fits neatly inside.
+                                </li>
+                                <li data-translate="coin_4">4 ) Position the lesion beside the coin, not overlapping it.
+                                </li>
+                                <li data-translate="coin_5">5 ) Keep the camera directly above the skin (no tilt).</li>
+                                <li data-translate="coin_6">6 ) Use good lighting and keep the image in sharp focus</li>
+                                <li data-translate="coin_7">7 ) Avoid filters, zoom, or edits.</li>
+                                <li data-translate="coin_8">8 ) Do not apply makeup, cream, or ointment before the
+                                    photo.</li>
+                                <li data-translate="coin_9">9 ) Remove hair, jewelry, or clothing covering the area.
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="images-container">
+                            <div class="coin-selector-container">
+                                <h4 style="color: var(--primary-color); text-align: center; margin-bottom: 0.5rem;">
+                                    Select Coin Reference</h4>
+
+                                <!-- Custom Dropdown -->
+                                <div class="coin-dropdown" id="coin-dropdown">
+                                    <div class="coin-selected" id="coin-dropdown-toggle">
+                                        <span id="selected-coin-label">Select Coin ▼</span>
+                                    </div>
+
+                                    <div class="coin-menu hidden" id="coin-menu">
+                                        <div class="coin-grid">
+                                            <!-- Standard Symbol Series (Default) -->
+                                            <div class="coin-option" data-coin="₹1" data-img="coins/1.png"
+                                                data-label="₹1 Symbol (25mm)">
+                                                <img src="coins/1.png" alt="₹1 Symbol">
+                                                <div class="coin-label">₹1 Symbol</div>
+                                            </div>
+                                            <div class="coin-option" data-coin="₹2" data-img="coins/2.png"
+                                                data-label="₹2 Symbol (27mm)">
+                                                <img src="coins/2.png" alt="₹2 Symbol">
+                                                <div class="coin-label">₹2 Symbol</div>
+                                            </div>
+                                            <div class="coin-option" data-coin="₹5" data-img="coins/5.png"
+                                                data-label="₹5 Symbol (23mm)">
+                                                <img src="coins/5.png" alt="₹5 Symbol">
+                                                <div class="coin-label">₹5 Symbol</div>
+                                            </div>
+                                            <div class="coin-option" data-coin="₹10" data-img="coins/10.png"
+                                                data-label="₹10 Symbol (27mm)">
+                                                <img src="coins/10.png" alt="₹10 Symbol">
+                                                <div class="coin-label">₹10 Symbol</div>
+                                            </div>
+
+                                            <!-- Unity Series -->
+                                            <div class="coin-option" data-coin="₹1" data-img="coins/unity_1.png"
+                                                data-label="₹1 Unity (25mm)">
+                                                <img src="coins/unity_1.png" alt="₹1 Unity">
+                                                <div class="coin-label">₹1 Unity</div>
+                                            </div>
+                                            <div class="coin-option" data-coin="₹2" data-img="coins/unity_2.png"
+                                                data-label="₹2 Unity (27mm)">
+                                                <img src="coins/unity_2.png" alt="₹2 Unity">
+                                                <div class="coin-label">₹2 Unity</div>
+                                            </div>
+                                            <div class="coin-option" data-coin="₹10" data-img="coins/unity_10.png"
+                                                data-label="₹10 Unity (27mm)">
+                                                <img src="coins/unity_10.png" alt="₹10 Unity">
+                                                <div class="coin-label">₹10 Unity</div>
+                                            </div>
+
+                                            <!-- Mudra Series -->
+                                            <div class="coin-option" data-coin="₹1" data-img="coins/mudra_1.png"
+                                                data-label="₹1 Mudra (25mm)">
+                                                <img src="coins/mudra_1.png" alt="₹1 Mudra">
+                                                <div class="coin-label">₹1 Mudra</div>
+                                            </div>
+                                            <div class="coin-option" data-coin="₹2" data-img="coins/mudra_2.png"
+                                                data-label="₹2 Mudra (27mm)">
+                                                <img src="coins/mudra_2.png" alt="₹2 Mudra">
+                                                <div class="coin-label">₹2 Mudra</div>
+                                            </div>
+
+                                            <!-- Connect/Metal Series -->
+                                            <div class="coin-option" data-coin="₹5" data-img="coins/connect_5.png"
+                                                data-label="₹5 Connect (23mm)">
+                                                <img src="coins/connect_5.png" alt="₹5 Connect">
+                                                <div class="coin-label">₹5 Connect</div>
+                                            </div>
+                                            <div class="coin-option" data-coin="₹10" data-img="coins/connect_10.png"
+                                                data-label="₹10 Connect (27mm)">
+                                                <img src="coins/connect_10.png" alt="₹10 Connect">
+                                                <div class="coin-label">₹10 Connect</div>
+                                            </div>
+                                            <div class="coin-option" data-coin="₹5" data-img="coins/metal_5.png"
+                                                data-label="₹5 Metal (23mm)">
+                                                <img src="coins/metal_5.png" alt="₹5 Metal">
+                                                <div class="coin-label">₹5 Metal</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <input type="hidden" id="selected-coin-type" name="coin_type">
+                            </div>
+
+                            <div class="image-box">
+                                <h4 data-translate="lesion_image_title">Lesion Image</h4>
+                                <div class="upload-area camera-trigger" id="camera-lesion-area">
+                                    <div class="placeholder-content">
+                                        <i class="fa-solid fa-cloud"></i>
+                                        <p>CLICK TO TAKE PICTURE</p>
+                                    </div>
+                                    <img id="lesion-camera-preview-img" src="" class="hidden">
+                                </div>
+                            </div>
+
+                            <div class="image-box">
+                                <h4 data-translate="skin_image_title">Skin Type Image (Fitzpatrick)</h4>
+                                <div class="upload-area camera-trigger" id="camera-skin-area">
+                                    <div class="placeholder-content">
+                                        <i class="fa-solid fa-cloud"></i>
+                                        <p>CLICK TO TAKE PICTURE</p>
+                                    </div>
+                                    <img id="skin-camera-preview-img" src="" class="hidden">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="text-align: center; margin-top: 2rem;">
+                    <button type="button" class="btn btn-primary" id="analyze-btn"
+                        data-translate="analyze_btn">ANALYZE</button>
+                </div>
+            </div>
+
+            <!-- PAGE 3: RESULTS -->
+            <div class="page" id="page-3">
+                <div class="page-header">
+                    <h2 data-translate="page3_title">Assessment Results</h2>
+                </div>
+
+                <!-- Risk Gauge -->
+                <div class="result-card risk-gauge-card">
+                    <div class="risk-gauge">
+                        <svg viewBox="0 0 200 200" class="circular-chart">
+                            <circle class="circle-bg" cx="100" cy="100" r="85"></circle>
+                            <circle class="circle-progress" id="risk-circle" cx="100" cy="100" r="85"
+                                stroke-dasharray="0 534" transform="rotate(-90 100 100)"></circle>
+                            <text x="100" y="95" class="percentage" id="risk-percentage">0%</text>
+                            <text x="100" y="125" class="risk-label" id="risk-category" data-translate="low_risk">Low
+                                Risk</text>
+                        </svg>
+                    </div>
+                </div>
+
+
+                <!-- Detailed Scores -->
+                <div class="result-card scores-card">
+                    <h3 data-translate="detailed_scores">DETAILED SCORES</h3>
+                    <div class="score-row">
+                        <span data-translate="image_risk_label">Image Analysis Risk:</span>
+                        <span class="score-value" id="image-risk">0.000</span>
+                    </div>
+                    <div class="score-row">
+                        <span data-translate="clinical_risk_label">Clinical Data Risk:</span>
+                        <span class="score-value" id="clinical-risk">0.000</span>
+                    </div>
+                    <div class="score-row">
+                        <span data-translate="skin_risk_label">Skin Type Risk:</span>
+                        <span class="score-value" id="skin-modifier">0.000</span>
+                    </div>
+                </div>
+
+                <!-- Lesion Measurement (New) -->
+                <div class="result-card scores-card" id="lesion-size-card" style="display: none;">
+                    <h3>LESION MEASUREMENTS <span style="font-size: 0.8rem; font-weight: normal;">(Estimated)</span>
+                    </h3>
+
+                    <!-- No Scale Reference Message -->
+                    <div id="no-scale-message"
+                        style="display: none; background: #FEF3C7; padding: 1rem; border-radius: 8px; margin-bottom: 1rem; border-left: 4px solid #F59E0B;">
+                        <p style="margin: 0; color: #92400E; font-size: 0.9rem;">
+                            ⚠️ <strong>Cannot show diameter measurements</strong><br>
+                            We don't have a coin scale reference to precisely measure it.
+                            For accurate size measurements, please use the "Take Picture with Coin" option.
+                        </p>
+                    </div>
+
+                    <!-- Annotated Image Display (New) -->
+                    <div id="annotated-lesion-container"
+                        style="text-align: center; margin-bottom: 1rem; display: none;">
+                        <img id="annotated-lesion-img" src=""
+                            style="max-width: 100%; border-radius: 8px; border: 2px solid #22C55E; margin-bottom: 0.5rem;">
+                        <p style="font-size: 0.8rem; color: #666;">Lesion details and dimensions</p>
+                    </div>
+
+                    <div id="size-measurements" style="display: block;">
+                        <div class="score-row">
+                            <span>Width:</span>
+                            <span class="score-value" id="lesion-width">-- mm</span>
+                        </div>
+                        <div class="score-row">
+                            <span>Height:</span>
+                            <span class="score-value" id="lesion-height">-- mm</span>
+                        </div>
+                        <div class="score-row">
+                            <span>Approx. Area:</span>
+                            <span class="score-value" id="lesion-area">-- mm²</span>
+                        </div>
+                    </div>
+
+                    <button type="button" class="btn btn-secondary" id="view-mask-btn"
+                        style="margin-top: 1rem; width: 100%; font-size: 0.9rem; padding: 0.5rem;">View Lesion
+                        Mask</button>
+                    <!-- Mask Modal Image (Hidden) -->
+                    <div id="mask-container" style="display: none; margin-top: 1rem; text-align: center;">
+                        <img id="mask-img" src="" style="max-width: 100%; border: 2px solid white; border-radius: 8px;">
+                        <p style="font-size: 0.8rem; margin-top: 0.5rem; color: #eee;">This is what the AI analyzed.</p>
+                    </div>
+                </div>
+
+                <!-- ABCD Analysis (Enhanced) -->
+                <div class="result-card scores-card" id="abcd-card" style="display: none; background: #4682B4;">
+                    <h3>ABCD GEOMETRIC ANALYSIS</h3>
+                    <p style="font-size: 0.85rem; margin-bottom: 1rem; color: #eee;">Clinical dermatology criteria for
+                        melanoma detection</p>
+
+                    <!-- Asymmetry -->
+                    <div class="abcd-parameter">
+                        <div class="score-row">
+                            <span style="font-weight: bold;">A - Asymmetry:</span>
+                            <span class="score-value" id="abcd-a-percent">--</span>
+                        </div>
+                        <div class="progress-bar" style="margin-top: 0.5rem;">
+                            <div id="abcd-a-progress" class="progress-fill"
+                                style="width: 0%; background: linear-gradient(90deg, #22C55E, #FACC15, #F97316);"></div>
+                        </div>
+                        <div style="font-size: 0.75rem; color: #ddd; margin-top: 0.25rem;">Raw value: <span
+                                id="abcd-a">--</span></div>
+                    </div>
+
+                    <!-- Border -->
+                    <div class="abcd-parameter" style="margin-top: 1rem;">
+                        <div class="score-row">
+                            <span style="font-weight: bold;">B - Border Irregularity:</span>
+                            <span class="score-value" id="abcd-b-percent">--</span>
+                        </div>
+                        <div class="progress-bar" style="margin-top: 0.5rem;">
+                            <div id="abcd-b-progress" class="progress-fill"
+                                style="width: 0%; background: linear-gradient(90deg, #22C55E, #FACC15, #F97316);"></div>
+                        </div>
+                        <div style="font-size: 0.75rem; color: #ddd; margin-top: 0.25rem;">Raw value: <span
+                                id="abcd-b">--</span></div>
+                    </div>
+
+                    <!-- Color -->
+                    <div class="abcd-parameter" style="margin-top: 1rem;">
+                        <div class="score-row">
+                            <span style="font-weight: bold;">C - Color Variation:</span>
+                            <span class="score-value" id="abcd-c-percent">--</span>
+                        </div>
+                        <div class="progress-bar" style="margin-top: 0.5rem;">
+                            <div id="abcd-c-progress" class="progress-fill"
+                                style="width: 0%; background: linear-gradient(90deg, #22C55E, #FACC15, #F97316);"></div>
+                        </div>
+                        <div style="font-size: 0.75rem; color: #ddd; margin-top: 0.25rem;">Raw value: <span
+                                id="abcd-c">--</span></div>
+                    </div>
+
+                    <!-- Diameter -->
+                    <div class="abcd-parameter" style="margin-top: 1rem;">
+                        <div class="score-row">
+                            <span style="font-weight: bold;">D - Diameter:</span>
+                            <span class="score-value" id="abcd-d-percent">--</span>
+                        </div>
+                        <div class="progress-bar" style="margin-top: 0.5rem;">
+                            <div id="abcd-d-progress" class="progress-fill"
+                                style="width: 0%; background: linear-gradient(90deg, #22C55E, #FACC15, #F97316);"></div>
+                        </div>
+                        <div style="font-size: 0.75rem; color: #ddd; margin-top: 0.25rem;">Measurement: <span
+                                id="abcd-d">-- mm</span></div>
+                    </div>
+
+                    <!-- Visualization Buttons -->
+                    <div style="margin-top: 1.5rem; display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                        <button type="button" class="btn btn-secondary" id="view-asymmetry-viz-btn"
+                            style="flex: 1; font-size: 0.8rem; padding: 0.5rem; display: none;">
+                            View Asymmetry
+                        </button>
+                        <button type="button" class="btn btn-secondary" id="view-diameter-viz-btn"
+                            style="flex: 1; font-size: 0.8rem; padding: 0.5rem; display: none;">
+                            View Diameter
+                        </button>
+                        <button type="button" class="btn btn-secondary" id="view-composite-viz-btn"
+                            style="flex: 1; font-size: 0.8rem; padding: 0.5rem; display: none;">
+                            View All ABCD
+                        </button>
+                    </div>
+
+                    <!-- Visualization Containers (Hidden by default) -->
+                    <div id="asymmetry-viz-container" style="display: none; margin-top: 1rem; text-align: center;">
+                        <h4 style="color: white; margin-bottom: 0.5rem;">Asymmetry Visualization</h4>
+                        <img id="asymmetry-viz-img" src=""
+                            style="max-width: 100%; border-radius: 8px; border: 2px solid #00FFFF;">
+                        <p style="font-size: 0.75rem; color: #ddd; margin-top: 0.5rem;">Symmetry axes showing left-right
+                            and top-bottom comparison</p>
+                    </div>
+
+                    <div id="diameter-viz-container" style="display: none; margin-top: 1rem; text-align: center;">
+                        <h4 style="color: white; margin-bottom: 0.5rem;">Diameter Visualization</h4>
+                        <img id="diameter-viz-img" src=""
+                            style="max-width: 100%; border-radius: 8px; border: 2px solid #FF00FF;">
+                        <p style="font-size: 0.75rem; color: #ddd; margin-top: 0.5rem;">Maximum and minimum diameter
+                            measurements</p>
+                    </div>
+
+                    <div id="composite-viz-container" style="display: none; margin-top: 1rem; text-align: center;">
+                        <h4 style="color: white; margin-bottom: 0.5rem;">Complete ABCD Analysis</h4>
+                        <img id="composite-viz-img" src=""
+                            style="max-width: 100%; border-radius: 8px; border: 2px solid #FFD700;">
+                        <p style="font-size: 0.75rem; color: #ddd; margin-top: 0.5rem;">Combined geometric
+                            interpretation of all ABCD parameters</p>
+                    </div>
+                </div>
+
+                <!-- Cancer Type Probabilities -->
+                <div class="result-card probabilities-card"
+                    style="background-color: #5F9EA0; color: white; padding: 1.5rem; border-radius: 15px;">
+                    <h3 data-translate="cancer_types"
+                        style="color: white; border-bottom: 1px solid rgba(255,255,255,0.3); padding-bottom: 0.5rem;">
+                        TYPES OF SKIN CANCER</h3>
+                    <div class="prob-table">
+                        <div class="prob-group">
+                            <span style="font-weight: bold;">Highest likelihood: </span>
+                            <span id="highest-prob-name">Basal Cell Carcinoma</span>
+                            <span id="highest-prob-val" style="color: #FF3B30; font-weight: bold;">(86.7%)</span>
+                        </div>
+                        <div class="prob-group">
+                            <span style="font-weight: bold;">Moderate likelihood: </span>
+                            <span id="moderate-prob-name">Benign Keratosis</span>
+                            <span id="moderate-prob-val" style="color: #FFCC00; font-weight: bold;">(11.1%)</span>
+                        </div>
+                        <div class="prob-group">
+                            <span style="font-weight: bold;">Low likelihood: </span>
+                            <span id="low-prob-name">Melanoma</span>
+                            <span id="low-prob-val" style="color: #4CD964; font-weight: bold;">(2.1%)</span>
+                        </div>
+                        <div class="prob-group">
+                            <span style="font-weight: bold;">Minimal likelihood for other lesion types</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Heatmap -->
+                <div class="result-card heatmap-card" id="heatmap-card">
+                    <h3 data-translate="heatmap_title">Areas of Concern in the Image</h3>
+                    <div class="heatmap-wrapper">
+                        <img id="heatmap-img" src="" alt="Grad-CAM Heatmap">
+                    </div>
+
+                    <!-- Color Legend -->
+                    <div class="color-legend">
+                        <h4 data-translate="color_index">Color Index:</h4>
+                        <div class="legend-items">
+                            <div class="legend-item">
+                                <span class="color-box" style="background: #DC2626;"></span>
+                                <span data-translate="very_high">Red → Very High Focus / High Risk Area</span>
+                            </div>
+                            <div class="legend-item">
+                                <span class="color-box" style="background: #F97316;"></span>
+                                <span data-translate="high">Orange → High Focus / Elevated Risk Area</span>
+                            </div>
+                            <div class="legend-item">
+                                <span class="color-box" style="background: #FACC15;"></span>
+                                <span data-translate="moderate">Yellow → Moderate Focus Area</span>
+                            </div>
+                            <div class="legend-item">
+                                <span class="color-box" style="background: #22C55E;"></span>
+                                <span data-translate="low">Green → Low Focus Area</span>
+                            </div>
+                            <div class="legend-item">
+                                <span class="color-box" style="background: #38BDF8;"></span>
+                                <span data-translate="very_low">Light Blue → Very Low Focus Area</span>
+                            </div>
+                            <div class="legend-item">
+                                <span class="color-box" style="background: #1E3A8A;"></span>
+                                <span data-translate="minimal">Dark Blue → Minimal or No Focus</span>
+                            </div>
+                        </div>
+                        <p class="legend-description" data-translate="legend_desc">Warmer colors indicate areas the AI
+                            focused on most, while cooler colors indicate lower importance.</p>
+                    </div>
+                </div>
+
+                <!-- ABCD Signs of Melanoma Visualization -->
+                <div class="result-card heatmap-card" id="abcd-signs-card" style="display: none;">
+                    <h3>📋 SIGNS OF MELANOMA (ABCD Rule)</h3>
+                    <div class="heatmap-wrapper">
+                        <img id="abcd-composite-img" src="" alt="ABCD Composite Visualization"
+                            style="max-width: 100%; border-radius: 8px;">
+                    </div>
+
+                    <!-- ABCD Explanation -->
+                    <div class="color-legend">
+                        <h4>Understanding the ABCD Rule:</h4>
+                        <div class="legend-items">
+                            <div class="legend-item">
+                                <span style="font-weight: bold; color: #DC2626;">A</span>
+                                <span><strong>Asymmetry:</strong> One half doesn't match the other</span>
+                            </div>
+                            <div class="legend-item">
+                                <span style="font-weight: bold; color: #F97316;">B</span>
+                                <span><strong>Border:</strong> Irregular, scalloped, or poorly defined edges</span>
+                            </div>
+                            <div class="legend-item">
+                                <span style="font-weight: bold; color: #FACC15;">C</span>
+                                <span><strong>Color:</strong> Varied colors (brown, black, tan, red, white, blue)</span>
+                            </div>
+                            <div class="legend-item">
+                                <span style="font-weight: bold; color: #22C55E;">D</span>
+                                <span><strong>Diameter:</strong> Larger than 6mm (size of a pencil eraser)</span>
+                            </div>
+                        </div>
+                        <p class="legend-description">⚠️ If your lesion shows multiple ABCD characteristics, consult a
+                            dermatologist immediately.</p>
+                    </div>
+                </div>
+
+                <!-- Disclaimer -->
+                <div class="disclaimer">
+                    <i class="fa-solid fa-circle-info"></i>
+                    <p data-translate="disclaimer">This is a risk assessment tool, not a medical diagnosis.</p>
+                </div>
+
+                <button type="button" class="btn btn-primary" id="new-assessment-btn"
+                    data-translate="new_assessment">New Assessment</button>
+            </div>
+
+            <!-- Camera Modal -->
+            <div id="camera-modal" class="camera-modal hidden">
+                <div class="camera-content" style="position: relative;">
+                    <button class="close-camera" id="close-camera">&times;</button>
+                    <video id="camera-video" autoplay playsinline></video>
+                    <canvas id="camera-canvas" style="display: none;"></canvas>
+
+                    <!-- Coin Overlay -->
+                    <div id="coin-overlay"
+                        style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; display: none;">
+                        <div id="overlay-circle"
+                            style="border: 3px solid #00FFFF; border-radius: 50%; position: absolute; box-shadow: 0 0 10px rgba(0,0,0,0.5);">
+                        </div>
+                        <div id="overlay-text"
+                            style="position: absolute; color: #00FFFF; font-weight: bold; background: rgba(0,0,0,0.5); padding: 5px; border-radius: 4px; font-size: 0.9rem;">
+                            Place coin here<br>Keep 10cm distance
+                        </div>
+                    </div>
+
+                    <button id="take-photo-btn" class="btn btn-primary"
+                        style="position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%);">
+                        <i class="fa-solid fa-camera"></i> CAPTURE
+                    </button>
+                </div>
+            </div>
+
+            <!-- ROI Selection Modal -->
+            <div id="roi-modal" class="camera-modal hidden" style="z-index: 2000;">
+                <div class="camera-content"
+                    style="position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; background: #2c3e50; padding: 1rem;">
+                    <h3 style="color: white; margin-bottom: 0.5rem;" data-translate="mark_lesion">Mark the Lesion</h3>
+                    <p style="color: #ccc; font-size: 0.9rem; margin-bottom: 1rem;" data-translate="mark_lesion_desc">
+                        Drag the corners to cover the lesion.</p>
+
+                    <div id="roi-container"
+                        style="position: relative; max-width: 100%; max-height: 60vh; overflow: hidden; border: 2px solid #555;">
+                        <img id="roi-image" src=""
+                            style="display: block; max-width: 100%; max-height: 60vh; pointer-events: none;">
+                        <div id="roi-box"
+                            style="position: absolute; top: 20%; left: 20%; width: 60%; height: 60%; border: 3px solid #00FFFF; box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.5); touch-action: none;">
+                            <div class="roi-handle" id="roi-handle-tl"
+                                style="position: absolute; top: -10px; left: -10px; width: 20px; height: 20px; background: #00FFFF; border-radius: 50%;">
+                            </div>
+                            <div class="roi-handle" id="roi-handle-br"
+                                style="position: absolute; bottom: -10px; right: -10px; width: 20px; height: 20px; background: #00FFFF; border-radius: 50%;">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 1rem; display: flex; gap: 1rem; width: 100%;">
+                        <button id="cancel-roi-btn" class="btn btn-secondary" style="flex: 1;"
+                            data-translate="cancel">Cancel</button>
+                        <button id="confirm-roi-btn" class="btn btn-primary" style="flex: 2;"
+                            data-translate="confirm">Confirm Analysis</button>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <script src="script.js?v=2.1"></script>
+</body>
+
+</html>

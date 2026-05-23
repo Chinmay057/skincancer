@@ -1,0 +1,20 @@
+{
+  "coin": {
+    "type": "\u20b91",
+    "diameter_mm": 25,
+    "mm_per_pixel": 0.13297872340425532
+  },
+  "lesion": {
+    "area_mm2": 93.40340651878677,
+    "area_cm2": 0.9340340651878677,
+    "max_diameter_mm": 12.107637914989402,
+    "min_diameter_mm": 10.428786785044569,
+    "perimeter_mm": 37.73464091280673,
+    "asymmetry_index": 1.0
+  },
+  "metadata": {
+    "timestamp": "2026-01-27T23:38:02.543886",
+    "method": "magnetic_lasso",
+    "num_anchor_points": 8
+  }
+}
